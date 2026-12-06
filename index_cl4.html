@@ -16,7 +16,7 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;backgr
 header{text-align:center;margin-bottom:28px}
 .badge{display:inline-block;padding:6px 16px;border:1px solid var(--cyan);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.18em;color:var(--cyan);margin-bottom:14px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
-.card-title{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0.08em;margin-bottom:18px;text-transform:uppercase}
+.card-title{white-space:nowrap;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0.08em;margin-bottom:18px;text-transform:uppercase}
 .card-title-note{color:var(--green);font-size:11px;font-weight:400;letter-spacing:0.02em;text-transform:none;margin-left:6px}
 .field{margin-bottom:18px}
 .field:last-child{margin-bottom:0}
@@ -44,7 +44,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .total-fund.inactive{opacity:0.7;background:rgba(245,168,197,0.04);border-color:rgba(245,168,197,0.3)}
 .total-fund.inactive .total-fund-value{flex-direction:row-reverse}
 .total-fund.inactive #totalTrillion{color:var(--pink)}
-.fixed-info{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:rgba(142,217,240,0.04);border:1px dashed var(--border);border-radius:8px;margin-top:16px;font-size:12px}
+.fixed-info{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:6px;padding:10px 8px;white-space:nowrap;background:rgba(142,217,240,0.04);border:1px dashed var(--border);border-radius:8px;margin-top:16px;font-size:11px}
 .fixed-info-item{display:inline-flex;align-items:center;gap:6px}
 .fixed-info-label{color:var(--muted)}
 .fixed-info-value{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;font-weight:700}
@@ -76,9 +76,8 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .cl4-grade-field{transition:opacity 0.2s,max-height 0.3s}
 .cl4-grade-field.hidden{opacity:0;max-height:0;overflow:hidden;margin:0;padding:0;pointer-events:none}
 .cl4-mult-label{font-family:'JetBrains Mono',monospace;color:var(--yellow);font-weight:700;margin-left:2px}
-.chk{display:flex;align-items:center;gap:10px;margin-top:18px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
+.chk{white-space:nowrap;display:flex;align-items:center;gap:10px;margin-top:18px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;cursor:pointer}
 .chk input{width:18px;height:18px;accent-color:var(--cyan);flex:none}
-.chk small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
 .my-result{margin-top:14px;padding:14px 16px;background:var(--panel-2);border:1px solid var(--border);border-radius:10px}
 .my-result-main{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;margin:8px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border)}
 .my-result-main.subtotal{border-bottom:none;margin-bottom:0;padding-bottom:6px}
@@ -89,13 +88,29 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .my-result-value.green{color:var(--green)}
 .my-result-value.cyan{color:var(--cyan)}
 .stock-note{margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:10px;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase;font-weight:600}
-.my-result-row.stock{padding:5px 0}
+.my-result-row.stock{padding:5px 0 5px 10px}
 .my-result-row.stock>span:first-child{color:var(--text);font-weight:500}
 .stock-share{display:inline-block;padding:1px 6px;margin-left:6px;background:rgba(168,230,189,0.1);border:1px solid rgba(168,230,189,0.3);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--green)}
 .my-result-row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:13px;color:var(--muted)}
 .my-result-row>span:last-child{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
 .tax-note{font-size:10px;color:var(--muted);letter-spacing:0.02em;margin:6px 0 4px;font-style:italic}
 .footer-note{margin-top:20px;text-align:center;font-size:11px;color:var(--muted);line-height:1.8}
+.div-card[data-panel]{display:none}
+.div-card[data-panel].show{display:block}
+.sec-btn{display:flex;align-items:center;gap:8px;width:100%;padding:14px 2px;background:none;border:none;border-bottom:1px dashed var(--border);color:var(--text);font-family:inherit;cursor:pointer;text-align:left}
+.sec-btn:last-of-type{border-bottom:none}
+.sec-title{flex:1;font-size:14px;font-weight:700;white-space:nowrap}
+.sec-val{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;font-size:15px;font-weight:800;white-space:nowrap}
+.sec-val.cyan{color:var(--cyan)}
+.sec-val.pink{color:var(--pink)}
+.sec-val.green{color:var(--green)}
+.sec-btn .arrow{display:inline-block;color:var(--muted);font-size:11px;transition:transform 0.2s}
+.sec-btn.open .arrow{transform:rotate(180deg)}
+.fold{display:none;padding:8px 0 10px 8px;border-bottom:1px dashed var(--border)}
+.fold.open{display:block}
+.my-result-row{gap:8px}
+.my-result-row>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.my-result-row>span:last-child{white-space:nowrap}
 @media (max-width:480px){body{padding:16px 12px 40px}.card{padding:18px 14px}.div-card{padding:12px 14px 12px 16px}.div-card-name,.div-card-result,.div-card-result .pct{font-size:15px}.div-card-result .amt{font-size:12px}.div-card-row{gap:28px}.div-card-label{font-size:10px}.div-card-value{font-size:12px}}
 </style>
 </head>
@@ -115,16 +130,16 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 
   <div class="card">
     <div class="field">
-      <div class="field-row"><span class="field-label">영업이익 <span class="card-title-note">*재원 차감 후 발표 기준</span></span><span class="field-value" id="profitDisplay">350조</span></div>
+      <div class="field-row"><span class="field-label">영업이익</span><span class="field-value" id="profitDisplay">350조</span></div>
       <input type="range" id="profitSlider" min="50" max="600" step="10" value="350">
       <div class="slider-scale"><span>50조</span><span>200조</span><span>400조</span><span>600조</span></div>
     </div>
     <div class="fixed-info">
-      <span class="fixed-info-item"><span class="fixed-info-label">재원 비율</span> <span class="fixed-info-value yellow">10.5 %</span></span>
+      <span class="fixed-info-item"><span class="fixed-info-label">재원 비율</span> <span class="fixed-info-value yellow">10.5%</span></span>
       <span class="fixed-info-sep">·</span>
-      <span class="fixed-info-item"><span class="fixed-info-label">부문 : 사업부</span> <span class="fixed-info-value pink">4 : 6</span></span>
+      <span class="fixed-info-item"><span class="fixed-info-label">부문:사업부</span> <span class="fixed-info-value pink">4:6</span></span>
       <span class="fixed-info-sep">·</span>
-      <span class="fixed-info-item"><span class="fixed-info-label">지급 조건</span> <span class="fixed-info-value cyan" id="fixedTriggerValue">영업이익 ≥ 200조</span></span>
+      <span class="fixed-info-item"><span class="fixed-info-label">지급 조건</span> <span class="fixed-info-value cyan" id="fixedTriggerValue">≥ 200조</span></span>
     </div>
     <div class="total-fund">
       <span class="total-fund-label">총 재원</span>
@@ -133,9 +148,14 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   </div>
 
   <div class="card">
-    <div class="card-title">사업부별 특별성과급 비율 <span class="card-title-note">*평균연봉 8,000만원 기준</span></div>
+    <div class="card-title">사업부별 특별성과급 비율 <span class="card-title-note">*평균 8,000만원</span></div>
+    <div class="div-selector" style="margin:0 0 12px">
+      <button class="div-btn cyan active" data-tab="mem" type="button">메모리</button>
+      <button class="div-btn yellow" data-tab="com" type="button">공통</button>
+      <button class="div-btn pink" data-tab="lep" type="button">비메모리</button>
+    </div>
     <div class="div-card-stack">
-      <div class="div-card cyan">
+      <div class="div-card cyan show" data-panel="mem">
         <div class="div-card-header"><div class="div-card-name">메모리</div><div class="div-card-result" id="memTotal">0%</div></div>
         <div class="div-card-body">
           <div class="div-card-row">
@@ -148,7 +168,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
           </div>
         </div>
       </div>
-      <div class="div-card yellow">
+      <div class="div-card yellow" data-panel="com">
         <div class="div-card-header"><div class="div-card-name">공통</div><div class="div-card-result" id="comTotal">0%</div></div>
         <div class="div-card-body">
           <div class="div-card-row">
@@ -161,7 +181,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
           </div>
         </div>
       </div>
-      <div class="div-card pink">
+      <div class="div-card pink" data-panel="lep">
         <div class="div-card-header"><div class="div-card-name">비메모리</div><div class="div-card-result" id="lepTotal">0%</div></div>
         <div class="div-card-body">
           <div class="div-card-row">
@@ -196,15 +216,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   </div>
 
   <div class="card">
-    <div class="card-title">내 성과급 계산</div>
-    <div class="field">
-      <div class="field-row"><span class="field-label">내 사업부</span></div>
-      <div class="div-selector">
-        <button class="div-btn cyan active" data-div="mem" type="button">메모리</button>
-        <button class="div-btn yellow" data-div="com" type="button">공통</button>
-        <button class="div-btn pink" data-div="lep" type="button">비메모리</button>
-      </div>
-    </div>
+    <div class="card-title">내 성과급 계산 <span class="card-title-note" id="myDivNote">· 메모리 (위 탭)</span></div>
     <div class="field">
       <div class="field-row"><span class="field-label">내 연봉</span><span class="field-value green" id="mySalaryDisplay">8,000만원</span></div>
       <input type="range" id="mySalarySlider" class="green" min="5000" max="20000" step="500" value="8000">
@@ -218,39 +230,50 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 
     <label class="chk">
       <input type="checkbox" id="payInsChk" checked>
-      <span>보험료 지급일 일괄 공제<small>건강·장기요양·고용 <span class="insRateLabel">4.97%</span> 정률 · 해제 시 이후 정산</small></span>
+      <span>보험료 지급일 일괄 공제 (<span class="insRateLabel">4.97%</span>)</span>
     </label>
 
     <div class="my-result">
-      <div class="my-result-row"><span>기존 OPI</span><span id="myOpiDisplay">0만원</span></div>
-      <div class="my-result-row"><span>특별 성과급</span><span id="myBonusDisplay">0만원</span></div>
-      <div class="my-result-row" id="cl4ExtraRow" style="display:none">
-        <span>CL4 가산 <span class="cl4-mult-label" id="cl4MultLabel">(다)</span></span><span id="myCl4ExtraDisplay">0만원</span>
+      <button class="sec-btn" type="button" data-target="secGross"><span class="sec-title">내 성과급 (세전)</span><span class="sec-val cyan" id="myTotalDisplay">0만원</span><span class="arrow">▾</span></button>
+      <div class="fold" id="secGross">
+        <div class="my-result-row"><span>OPI1 · 1월 말 · 현금</span><span id="myOpiDisplay">0만원</span></div>
+        <div class="my-result-row"><span>OPI2 · 3월말~4월초 · 주식</span><span id="myBonusDisplay">0만원</span></div>
+        <div class="my-result-row" id="cl4ExtraRow" style="display:none"><span>└ CL4 가산 <span class="cl4-mult-label" id="cl4MultLabel">(다)</span> · OPI2 포함</span><span id="myCl4ExtraDisplay">0만원</span></div>
       </div>
-      <div class="my-result-main"><span class="my-result-label">내 성과급 (세전)</span><span class="my-result-value cyan" id="myTotalDisplay">0만원</span></div>
 
-      <div class="tax-note">지급일 (3월 말~4월 초) · 특별성과급분 공제</div>
-      <div class="my-result-row"><span>특별성과급 (세전)</span><span id="payGrossDisplay">0만원</span></div>
-      <div class="my-result-row"><span>원천징수 49.5% (소득세 45% + 지방세)</span><span id="payWhDisplay">0만원</span></div>
-      <div class="my-result-row"><span id="payInsLabel">보험료 일괄 공제</span><span id="payInsDisplay">0만원</span></div>
-      <div class="my-result-main subtotal"><span class="my-result-label">주식 수령액 (세후)</span><span class="my-result-value green" id="payNetDisplay">0만원</span></div>
-      <div class="stock-note">지급 형태 · 세후 전액 자사주 3분할</div>
-      <div class="my-result-row stock"><span>즉시 매도 가능 <span class="stock-share">주식 1/3</span></span><span id="stock1Display">0만원</span></div>
-      <div class="my-result-row stock"><span>1년 보유 <span class="stock-share">주식 1/3</span></span><span id="stock2Display">0만원</span></div>
-      <div class="my-result-row stock"><span>2년 보유 <span class="stock-share">주식 1/3</span></span><span id="stock3Display">0만원</span></div>
-      <div class="my-result-row"><span>기존 OPI (현금, 세후 추정)</span><span id="opiNetDisplay">0만원</span></div>
+      <button class="sec-btn" type="button" data-target="secDeduct"><span class="sec-title">총 공제액</span><span class="sec-val pink" id="myDeductDisplay">0만원 (0%)</span><span class="arrow">▾</span></button>
+      <div class="fold" id="secDeduct">
+        <div class="my-result-row"><span>OPI1 공제 (1월 말)</span><span id="d1Display">0만원</span></div>
+        <div class="my-result-row"><span>OPI2 공제 (4월 초)</span><span id="d2Display">0만원</span></div>
+        <div class="tax-note">항목별 · 합산 한계세 + 4대보험 (OPI1→OPI2 순 배분)</div>
+        <div class="my-result-row"><span>종합소득세</span><span id="myTaxDisplay">0만원</span></div>
+        <div class="my-result-row"><span>지방소득세</span><span id="myLocalDisplay">0만원</span></div>
+        <div class="my-result-row"><span>국민연금</span><span id="myNpDisplay">0만원</span></div>
+        <div class="my-result-row"><span>건강보험</span><span id="myHiDisplay">0만원</span></div>
+        <div class="my-result-row"><span>장기요양보험</span><span id="myLtcDisplay">0만원</span></div>
+        <div class="my-result-row"><span>고용보험</span><span id="myEmpDisplay">0만원</span></div>
+      </div>
 
-      <div class="stock-note">연말정산·정산 후 최종 추정</div>
-      <div class="tax-note">세금 (연봉+성과급 합산 한계세 · 4대보험 포함)</div>
-      <div class="my-result-row"><span>종합소득세</span><span id="myTaxDisplay">0만원</span></div>
-      <div class="my-result-row"><span>지방소득세</span><span id="myLocalDisplay">0만원</span></div>
-      <div class="my-result-row"><span>국민연금</span><span id="myNpDisplay">0만원</span></div>
-      <div class="my-result-row"><span>건강보험</span><span id="myHiDisplay">0만원</span></div>
-      <div class="my-result-row"><span>장기요양보험</span><span id="myLtcDisplay">0만원</span></div>
-      <div class="my-result-row"><span>고용보험</span><span id="myEmpDisplay">0만원</span></div>
-      <div class="my-result-main subtotal"><span class="my-result-label">총 공제액</span><span class="my-result-value pink" id="myDeductDisplay">0만원 (0%)</span></div>
-      <div class="my-result-main net"><span class="my-result-label">실수령액 (세후, 최종)</span><span class="my-result-value green" id="myNetDisplay">0만원</span></div>
-      <div class="my-result-row"><span id="settleLabel">정산 예상 (환급 + / 추가납부 −)</span><span id="settleDisplay">0만원</span></div>
+      <button class="sec-btn" type="button" data-target="secNet"><span class="sec-title">실수령액 (세후)</span><span class="sec-val green" id="myNetDisplay">0만원</span><span class="arrow">▾</span></button>
+      <div class="fold" id="secNet">
+        <div class="my-result-row"><span>현금 · OPI1 (1월 말)</span><span id="opiNetDisplay">0만원</span></div>
+        <div class="my-result-row"><span>주식 · OPI2 (4월 초, 세후)</span><span id="payNetDisplay">0만원</span></div>
+        <div class="my-result-row"><span>└ OPI2 세전</span><span id="payGrossDisplay">0만원</span></div>
+        <div class="my-result-row"><span>└ 원천징수 (49.5%)</span><span id="payWhDisplay">0만원</span></div>
+        <div class="my-result-row"><span id="payInsLabel">└ 보험료 일괄 공제</span><span id="payInsDisplay">0만원</span></div>
+        <div class="my-result-row"><span>연말정산·건보 정산 (이듬해 초)</span><span id="settleDisplay">0만원</span></div>
+        <div class="tax-note">정산: 환급(+) / 추가납부(−)</div>
+      </div>
+
+      <button class="sec-btn" type="button" data-target="secTime"><span class="sec-title">현금/주식 비율</span><span class="sec-val" id="ratioDisplay">—</span><span class="arrow">▾</span></button>
+      <div class="fold" id="secTime">
+        <div class="my-result-row"><span>1월 말 · 현금 (OPI1)</span><span id="cashTimeDisplay">0만원</span></div>
+        <div class="my-result-row"><span>3월말~4월초 · 주식 (OPI2)</span><span id="stockTimeDisplay">0만원</span></div>
+        <div class="my-result-row stock"><span>즉시 매도 가능 <span class="stock-share">1/3</span></span><span id="stock1Display">0만원</span></div>
+        <div class="my-result-row stock"><span>1년 후 매도 가능 <span class="stock-share">1/3</span></span><span id="stock2Display">0만원</span></div>
+        <div class="my-result-row stock"><span>2년 후 매도 가능 <span class="stock-share">1/3</span></span><span id="stock3Display">0만원</span></div>
+        <div class="tax-note">비율은 지급일 수령액 기준 (정산 제외)</div>
+      </div>
     </div>
   </div>
 
@@ -258,12 +281,12 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     * 만원 단위 반올림 / 개인 호봉·고과 미반영 추정치<br>
     * 지급일: 특별성과급 소득세 45% + 지방소득세 10% = 49.5% 일괄 원천징수, 세후 전액 자사주 (즉시 1/3 · 1년 1/3 · 2년 1/3 매도 제한)<br>
     * 보험료 일괄 공제는 건강·장기요양·고용보험 정률 공제 가정 (체크 해제 시 이후 정산으로 표시)<br>
-    * 최종 추정: 연봉+성과급 합산 한계세 (종합소득세 + 지방소득세 + 4대보험), 기존 OPI는 최종 공제율로 안분<br>
+    * 최종 추정: 연봉+성과급 합산 한계세 (종합소득세 + 지방소득세 + 4대보험), 1월 말 OPI1을 먼저, 그 위에 OPI2를 쌓아 공제 배분 (둘 다 같은 해 소득 가정)<br>
     * 4대보험 (2027년 가정): 국민연금 5.0% (상한 월 659만원) · 건강보험 3.595% (상한 월 약 1.28억원) · 장기요양 건보료의 13.14% · 고용보험 0.9%<br>
     * 인적공제·세액공제, 4대보험료 소득공제 등 개인별 공제는 미반영<br>
     * 분배식: 부문풀=전원 균등, 사업부풀=가중인원 비례<br>
-    * 재원 = 차감 전 영업이익 × 10.5% (입력한 영업이익은 재원 차감 후 수치로 보고 ÷ 0.895로 환산)<br>
-    * 발표 영업이익이 200조 이상일 때 특별성과급 지급 (지급 조건은 환산 전 발표값 기준)
+    * 재원 = 영업이익 × 10.5%<br>
+    * 영업이익 200조 이상 시 특별성과급 지급
   </div>
 </div>
 
@@ -344,14 +367,12 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   function recalc() {
     const profit = parseFloat(profitSlider.value);
     const trigger = triggerByYear(selectedYear);
-    // 입력 영업이익은 성과급 재원(10.5%) 차감 후 수치 → 차감 전 영업이익 = 발표값 / (1 - 10.5%)
-    const baseProfit = profit / (1 - RATE / 100);
-    const isActive = profit >= trigger;   // 지급 조건은 발표 영업이익 기준
+    const isActive = profit >= trigger;
 
     $('badgeDisplay').textContent = 'OPI 계산기 (' + (selectedYear === 2026 ? '26~28' : '29+') + '년도 기준)';
-    $('fixedTriggerValue').textContent = '영업이익 ≥ ' + trigger + '조';
+    $('fixedTriggerValue').textContent = '≥ ' + trigger + '조';
 
-    const totalFund = isActive ? baseProfit * (RATE / 100) : 0;     // 조
+    const totalFund = isActive ? profit * (RATE / 100) : 0;     // 조
     const fundManwon = totalFund * 1e8;                          // 1조 = 1억 만원
     const deptPool = fundManwon * (DEPT_RATIO / 10);
     const divPool = fundManwon * (DIV_RATIO / 10);
@@ -367,7 +388,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     $('profitDisplay').textContent = profit + '조';
     if (isActive) {
       $('totalTrillion').textContent = totalFund.toFixed(1) + '조';
-      $('totalOk').textContent = '(차감 전 ' + baseProfit.toFixed(0) + '조 기준)';
+      $('totalOk').textContent = '';
     } else {
       $('totalTrillion').textContent = '미지급';
       $('totalOk').textContent = '(' + profit + '조 < ' + trigger + '조)';
@@ -412,9 +433,12 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     const wh = stock * WH_RATE;
     const payIns = payInsChk.checked ? stock * INS_PAY_RATE : 0;
     const stockNet = Math.max(0, stock - wh - payIns);
-    const stockFinalDeduct = gross > 0 ? margTotal * (stock / gross) : 0;
-    const settle = wh + payIns - stockFinalDeduct;     // + 환급 / − 추가납부
-    const opiNet = gross > 0 ? myOpi * (finalNet / gross) : 0;
+    // OPI1(1월 말)을 연봉 위에 먼저 쌓고, OPI2(4월 초)는 그 위에 쌓는 순차 한계 배분
+    const sumD = o => o.incomeTax + o.localTax + o.np + o.hi + o.ltc + o.emp;
+    const d1 = sumD(calcAllDeductions(mySalary + myOpi)) - sumD(base);
+    const d2 = margTotal - d1;
+    const cashNet = myOpi - d1;                        // OPI1 현금 (1월 말)
+    const settle = wh + payIns - d2;                   // + 환급 / − 추가납부
 
     $('myOpiDisplay').textContent = fmt(myOpi);
     $('myBonusDisplay').textContent = fmt(myBonus);
@@ -427,11 +451,19 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 
     $('payGrossDisplay').textContent = fmt(stock);
     $('payWhDisplay').textContent = '−' + fmt(wh);
-    $('payInsLabel').textContent = payInsChk.checked ? '보험료 일괄 공제 (' + (INS_PAY_RATE * 100).toFixed(2) + '%)' : '보험료 (이후 정산)';
+    $('payInsLabel').textContent = payInsChk.checked ? '└ 보험료 일괄 공제 (' + (INS_PAY_RATE * 100).toFixed(2) + '%)' : '└ 보험료 (이후 정산)';
     $('payInsDisplay').textContent = payInsChk.checked ? '−' + fmt(payIns) : '공제 없음';
     $('payNetDisplay').textContent = fmt(stockNet);
     $('stock1Display').textContent = $('stock2Display').textContent = $('stock3Display').textContent = fmt(stockNet / 3);
-    $('opiNetDisplay').textContent = fmt(opiNet);
+    $('opiNetDisplay').textContent = fmt(cashNet);
+    const tot2 = cashNet + stockNet;
+    const pc = tot2 > 0 ? Math.round(cashNet / tot2 * 100) : 0;
+    const ps = tot2 > 0 ? 100 - pc : 0;
+    $('ratioDisplay').textContent = tot2 > 0 ? pc + '% / ' + ps + '%' : '—';
+    $('cashTimeDisplay').textContent = fmt(cashNet) + ' (' + pc + '%)';
+    $('stockTimeDisplay').textContent = fmt(stockNet) + ' (' + ps + '%)';
+    $('d1Display').textContent = fmt(d1);
+    $('d2Display').textContent = fmt(d2);
 
     $('myTaxDisplay').textContent = fmt(m.income);
     $('myLocalDisplay').textContent = fmt(m.local);
@@ -456,7 +488,19 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     });
   }
 
-  bindGroup('.div-btn', btn => { myDiv = btn.dataset.div; });
+    bindGroup('.div-btn[data-tab]', btn => {
+    myDiv = btn.dataset.tab;
+    $('myDivNote').textContent = '· ' + btn.textContent + ' (위 탭)';
+    document.querySelectorAll('.div-card[data-panel]').forEach(c => c.classList.toggle('show', c.dataset.panel === btn.dataset.tab));
+  });
+
+  // 접기/펼치기
+  document.querySelectorAll('.sec-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      b.classList.toggle('open');
+      $(b.dataset.target).classList.toggle('open');
+    });
+  });
   bindGroup('.year-btn', btn => { selectedYear = parseInt(btn.dataset.year); });
 
   bindGroup('.cl4-btn[data-cl4]', btn => {
