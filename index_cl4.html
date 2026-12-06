@@ -88,10 +88,10 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .my-result-value.green{color:var(--green)}
 .my-result-value.cyan{color:var(--cyan)}
 .stock-note{margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:10px;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase;font-weight:600}
-.my-result-row.stock{padding:5px 0 5px 10px}
+.my-result-row.stock{padding:4px 0 4px 10px}
 .my-result-row.stock>span:first-child{color:var(--text);font-weight:500}
-.stock-share{display:inline-block;padding:1px 6px;margin-left:6px;background:rgba(168,230,189,0.1);border:1px solid rgba(168,230,189,0.3);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--green)}
-.my-result-row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:13px;color:var(--muted)}
+.stock-share{display:inline-block;padding:1px 6px;margin-left:6px;line-height:1.3;background:rgba(168,230,189,0.1);border:1px solid rgba(168,230,189,0.3);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--green)}
+.my-result-row{display:flex;justify-content:space-between;align-items:center;min-height:28px;padding:4px 0;font-size:13px;color:var(--muted)}
 .my-result-row>span:last-child{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
 .tax-note{font-size:10px;color:var(--muted);letter-spacing:0.02em;margin:6px 0 4px;font-style:italic}
 .footer-note{margin-top:20px;text-align:center;font-size:11px;color:var(--muted);line-height:1.8}
@@ -130,9 +130,9 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 
   <div class="card">
     <div class="field">
-      <div class="field-row"><span class="field-label">영업이익</span><span class="field-value" id="profitDisplay">350조</span></div>
-      <input type="range" id="profitSlider" min="50" max="600" step="10" value="350">
-      <div class="slider-scale"><span>50조</span><span>200조</span><span>400조</span><span>600조</span></div>
+      <div class="field-row"><span class="field-label">영업이익</span><span class="field-value" id="profitDisplay">400조</span></div>
+      <input type="range" id="profitSlider" min="100" max="700" step="10" value="400">
+      <div class="slider-scale"><span>100조</span><span>300조</span><span>500조</span><span>700조</span></div>
     </div>
     <div class="fixed-info">
       <span class="fixed-info-item"><span class="fixed-info-label">재원 비율</span> <span class="fixed-info-value yellow">10.5%</span></span>
@@ -143,7 +143,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     </div>
     <div class="total-fund">
       <span class="total-fund-label">총 재원</span>
-      <span class="total-fund-value"><span id="totalTrillion">36.8조</span><small id="totalOk">(367,500억원)</small></span>
+      <span class="total-fund-value"><span id="totalTrillion">42.0조</span><small id="totalOk"></small></span>
     </div>
   </div>
 
@@ -236,6 +236,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     <div class="my-result">
       <button class="sec-btn" type="button" data-target="secGross"><span class="sec-title">내 성과급 (세전)</span><span class="sec-val cyan" id="myTotalDisplay">0만원</span><span class="arrow">▾</span></button>
       <div class="fold" id="secGross">
+        <div class="my-result-row"><span>연봉 대비</span><span id="salaryPctDisplay">0배</span></div>
         <div class="my-result-row"><span>OPI1 · 1월 말 · 현금</span><span id="myOpiDisplay">0만원</span></div>
         <div class="my-result-row"><span>OPI2 · 3월말~4월초 · 주식</span><span id="myBonusDisplay">0만원</span></div>
         <div class="my-result-row" id="cl4ExtraRow" style="display:none"><span>└ CL4 가산 <span class="cl4-mult-label" id="cl4MultLabel">(다)</span> · OPI2 포함</span><span id="myCl4ExtraDisplay">0만원</span></div>
@@ -265,14 +266,13 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
         <div class="tax-note">정산: 환급(+) / 추가납부(−)</div>
       </div>
 
-      <button class="sec-btn" type="button" data-target="secTime"><span class="sec-title">현금/주식 비율</span><span class="sec-val" id="ratioDisplay">—</span><span class="arrow">▾</span></button>
-      <div class="fold" id="secTime">
-        <div class="my-result-row"><span>1월 말 · 현금 (OPI1)</span><span id="cashTimeDisplay">0만원</span></div>
-        <div class="my-result-row"><span>3월말~4월초 · 주식 (OPI2)</span><span id="stockTimeDisplay">0만원</span></div>
+      <button class="sec-btn open" type="button" data-target="secTime"><span class="sec-title">현금/주식</span><span class="sec-val" id="ratioDisplay">—</span><span class="arrow">▾</span></button>
+      <div class="fold open" id="secTime">
+        <div class="my-result-row"><span>현금 (OPI1)</span><span id="cashTimeDisplay">0만원</span></div>
+        <div class="my-result-row"><span>주식 (OPI2)</span><span id="stockTimeDisplay">0만원</span></div>
         <div class="my-result-row stock"><span>즉시 매도 가능 <span class="stock-share">1/3</span></span><span id="stock1Display">0만원</span></div>
         <div class="my-result-row stock"><span>1년 후 매도 가능 <span class="stock-share">1/3</span></span><span id="stock2Display">0만원</span></div>
         <div class="my-result-row stock"><span>2년 후 매도 가능 <span class="stock-share">1/3</span></span><span id="stock3Display">0만원</span></div>
-        <div class="tax-note">비율은 지급일 수령액 기준 (정산 제외)</div>
       </div>
     </div>
   </div>
@@ -369,6 +369,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     const trigger = triggerByYear(selectedYear);
     const isActive = profit >= trigger;
 
+    $('profitDisplay').textContent = profit + '조';
     $('badgeDisplay').textContent = 'OPI 계산기 (' + (selectedYear === 2026 ? '26~28' : '29+') + '년도 기준)';
     $('fixedTriggerValue').textContent = '≥ ' + trigger + '조';
 
@@ -385,7 +386,6 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     const memDiv = unit * MEM_R, comDiv = unit * COM_R, lepDiv = unit * LEP_R;
     const memTotal = deptPer + memDiv, comTotal = deptPer + comDiv, lepTotal = deptPer + lepDiv;
 
-    $('profitDisplay').textContent = profit + '조';
     if (isActive) {
       $('totalTrillion').textContent = totalFund.toFixed(1) + '조';
       $('totalOk').textContent = '';
@@ -448,6 +448,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
       $('myCl4ExtraDisplay').textContent = fmt(myCl4Extra);
     }
     $('myTotalDisplay').textContent = fmt(gross);
+    $('salaryPctDisplay').textContent = mySalary > 0 ? (gross / mySalary).toFixed(1) + '배' : '—';
 
     $('payGrossDisplay').textContent = fmt(stock);
     $('payWhDisplay').textContent = '−' + fmt(wh);
@@ -456,12 +457,9 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     $('payNetDisplay').textContent = fmt(stockNet);
     $('stock1Display').textContent = $('stock2Display').textContent = $('stock3Display').textContent = fmt(stockNet / 3);
     $('opiNetDisplay').textContent = fmt(cashNet);
-    const tot2 = cashNet + stockNet;
-    const pc = tot2 > 0 ? Math.round(cashNet / tot2 * 100) : 0;
-    const ps = tot2 > 0 ? 100 - pc : 0;
-    $('ratioDisplay').textContent = tot2 > 0 ? pc + '% / ' + ps + '%' : '—';
-    $('cashTimeDisplay').textContent = fmt(cashNet) + ' (' + pc + '%)';
-    $('stockTimeDisplay').textContent = fmt(stockNet) + ' (' + ps + '%)';
+    $('ratioDisplay').textContent = Math.round(cashNet).toLocaleString('ko-KR') + ' / ' + fmt(stockNet);
+    $('cashTimeDisplay').textContent = fmt(cashNet);
+    $('stockTimeDisplay').textContent = fmt(stockNet);
     $('d1Display').textContent = fmt(d1);
     $('d2Display').textContent = fmt(d2);
 
