@@ -40,11 +40,17 @@ input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;b
 input[type="range"].yellow::-webkit-slider-thumb{background:var(--yellow);box-shadow:0 0 0 1px var(--yellow),0 0 8px rgba(245,216,140,0.35)}
 input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shadow:0 0 0 1px var(--green),0 0 8px rgba(168,230,189,0.35)}
 .slider-scale{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
-.total-fund{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:20px;transition:opacity 0.2s;height:56px}
+.total-fund{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:20px;transition:opacity 0.2s}
 .total-fund.inactive{opacity:0.7;background:rgba(245,168,197,0.04);border-color:rgba(245,168,197,0.3)}
 .total-fund.inactive .total-fund-value{flex-direction:row-reverse}
 .total-fund.inactive #totalTrillion{color:var(--pink)}
-.fixed-info{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:6px;padding:10px 8px;white-space:nowrap;background:rgba(142,217,240,0.04);border:1px dashed var(--border);border-radius:8px;margin-top:16px;font-size:11px}
+.fixed-info{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 8px;white-space:nowrap;background:rgba(142,217,240,0.04);border:1px dashed var(--border);border-radius:8px;margin-top:16px;font-size:11px}
+.fi-row{display:flex;align-items:center;justify-content:center;gap:6px}
+.tf-row{display:flex;justify-content:space-between;align-items:center;height:28px}
+.fi-chk{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:11px}
+.fi-chk input{-webkit-appearance:none;appearance:none;position:relative;width:14px;height:14px;margin:0;flex:none;cursor:pointer;border:1.5px solid var(--muted);border-radius:3px;background:transparent}
+.fi-chk input:checked{background:var(--muted)}
+.fi-chk input:checked::after{content:'';position:absolute;left:3px;top:0;width:3px;height:6px;border:solid var(--panel-2);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .fixed-info-item{display:inline-flex;align-items:center;gap:6px}
 .fixed-info-label{color:var(--muted)}
 .fixed-info-value{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;font-weight:700}
@@ -183,15 +189,17 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
       <div class="slider-scale"><span>100조</span><span>300조</span><span>500조</span><span>700조</span></div>
     </div>
     <div class="fixed-info">
+      <div class="fi-row">
       <span class="fixed-info-item"><span class="fixed-info-label">재원 비율</span> <span class="fixed-info-value yellow">10.5%</span></span>
       <span class="fixed-info-sep">·</span>
       <span class="fixed-info-item"><span class="fixed-info-label">부문:사업부</span> <span class="fixed-info-value pink">4:6</span></span>
       <span class="fixed-info-sep">·</span>
       <span class="fixed-info-item"><span class="fixed-info-label">지급 조건</span> <span class="fixed-info-value cyan" id="fixedTriggerValue">≥ 200조</span></span>
+      </div>
     </div>
     <div class="total-fund">
-      <span class="total-fund-label">총 재원</span>
-      <span class="total-fund-value"><span id="totalTrillion">39.9조</span><small id="totalOk"></small></span>
+      <div class="tf-row"><span class="total-fund-label">총 재원</span><span class="total-fund-value"><span id="totalTrillion">39.9조</span><small id="totalOk"></small></span></div>
+      <label class="fi-chk"><input type="checkbox" id="netProfitChk"><span class="fixed-info-label">영업이익에 재원 <span class="fixed-info-value yellow">10.5%</span> 기반영</span></label>
     </div>
   </div>
 
@@ -333,7 +341,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     * 4대보험 (2027년 가정): 국민연금 5.0% (상한 월 659만원) · 건강보험 3.595% (상한 월 약 1.28억원) · 장기요양 건보료의 13.14% · 고용보험 0.9%<br>
     * 인적공제·세액공제, 4대보험료 소득공제 등 개인별 공제는 미반영<br>
     * 분배식: 부문풀=전원 균등, 사업부풀=가중인원 비례<br>
-    * 재원 = 영업이익 × 10.5%<br>
+    * 재원 = 영업이익 × 10.5% (기반영 체크 시 차감 전 = 발표값 ÷ 0.895로 환산, 지급 조건은 발표값 기준)<br>
     * 영업이익 200조 이상 시 특별성과급 지급
   </div>
   </div>
@@ -359,6 +367,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     <div class="card">
       <div class="card-title">귀속연도별 영업이익 추정 <span class="card-title-note">*CL4 고과 선택</span></div>
       <div id="holdProfits"></div>
+      <label class="fi-chk" style="margin-top:10px"><input type="checkbox" id="holdNetChk"><span class="fixed-info-label">영업이익에 재원 <span class="fixed-info-value yellow">10.5%</span> 기반영</span></label>
     </div>
     <div class="card">
       <div class="card-title">연도별 보유 금액 <span class="card-title-note">*연말 기준 · 억원</span></div>
@@ -371,6 +380,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     <div class="footer-note">
       * 영업이익: 2026~28은 컨센서스(382.7조 · 614.0조 · 662.9조)를 10조 단위로 반올림한 값, 2029~30은 컨센서스 미확인이라 450조로 가정 (2029년을 이익 정점 이후 하락 시점으로 본 점 참고)<br>
       * 귀속연도 k의 OPI1은 k+1년 1월 말(현금), OPI2는 k+1년 3월 말~4월 초(세후 전액 주식, 1/3씩 즉시·1년·2년 후 매도 가능), 정산은 k+2년 초 현금 가정<br>
+      * 재원 기반영: 체크 시 입력한 영업이익을 재원 차감 후 수치로 보고 ÷0.895로 환산 (첫 탭 설정과 별개로 동작)<br>
       * 매도 없이 전액 보유 가정 · 주가 변동, 배당, 연봉 인상 미반영 · 세율/요율은 2027년 기준을 전 기간 동일 적용
     </div>
   </div>
@@ -437,6 +447,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   const mySalarySlider = $('mySalarySlider');
   const myOpiRateSlider = $('myOpiRateSlider');
   const payInsChk = $('payInsChk');
+  const netProfitChk = $('netProfitChk');
 
   document.querySelectorAll('.insRateLabel').forEach(el => { el.textContent = (INS_PAY_RATE * 100).toFixed(2) + '%'; });
 
@@ -457,13 +468,15 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   function recalc() {
     const profit = parseFloat(profitSlider.value);
     const trigger = triggerByYear(selectedYear);
-    const isActive = profit >= trigger;
+    // 기반영: 발표 영업이익이 성과급 재원(10.5%) 차감 후 수치 → 차감 전 = 발표값 / (1 - 10.5%)
+    const baseProfit = netProfitChk.checked ? profit / (1 - RATE / 100) : profit;
+    const isActive = profit >= trigger;   // 지급 조건은 발표 영업이익 기준
 
     $('profitDisplay').textContent = profit + '조';
     updateBadge();
     $('fixedTriggerValue').textContent = '≥ ' + trigger + '조';
 
-    const totalFund = isActive ? profit * (RATE / 100) : 0;     // 조
+    const totalFund = isActive ? baseProfit * (RATE / 100) : 0;     // 조
     const fundManwon = totalFund * 1e8;                          // 1조 = 1억 만원
     const deptPool = fundManwon * (DEPT_RATIO / 10);
     const divPool = fundManwon * (DIV_RATIO / 10);
@@ -478,7 +491,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 
     if (isActive) {
       $('totalTrillion').textContent = totalFund.toFixed(1) + '조';
-      $('totalOk').textContent = '';
+      $('totalOk').textContent = netProfitChk.checked ? '(차감 전 ' + baseProfit.toFixed(0) + '조 기준)' : '';
     } else {
       $('totalTrillion').textContent = '미지급';
       $('totalOk').textContent = '(' + profit + '조 < ' + trigger + '조)';
@@ -623,6 +636,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     el.addEventListener('change', recalc);
   });
   payInsChk.addEventListener('change', recalc);
+  netProfitChk.addEventListener('change', recalc);
 
   // ── 슬라이더 thumb-only 드래그 (트랙 클릭 점프 차단) ──
   document.querySelectorAll('input[type="range"]').forEach(slider => {
@@ -678,7 +692,8 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   const GRADE_MULT = {'가': 1.4, '나': 1.2, '다': 1.0};
   function mineFor(profit, year, grade) {
     const active = profit >= triggerByYear(year);
-    const fund = active ? profit * (RATE / 100) * 1e8 : 0;
+    const baseProfit = $('holdNetChk').checked ? profit / (1 - RATE / 100) : profit;
+    const fund = active ? baseProfit * (RATE / 100) * 1e8 : 0;
     const dept = fund * (DEPT_RATIO / 10) / (MEM_HEAD + COM_HEAD + LEP_HEAD);
     const unit = fund * (DIV_RATIO / 10) / (MEM_HEAD * MEM_R + COM_HEAD * COM_R + LEP_HEAD * LEP_R);
     const divAmt = myDiv === 'mem' ? dept + unit * MEM_R : myDiv === 'com' ? dept + unit * COM_R : dept + unit * LEP_R;
@@ -782,6 +797,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     renderHold();
   });
 
+  $('holdNetChk').addEventListener('change', renderHold);
   $('holdSellChk').addEventListener('change', renderHold);
 
   // 보유 금액 탭의 연봉 / CL4 / 고과 (첫 탭과 같은 값을 공유)
