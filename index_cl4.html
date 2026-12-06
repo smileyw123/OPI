@@ -111,12 +111,60 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .my-result-row{gap:8px}
 .my-result-row>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .my-result-row>span:last-child{white-space:nowrap}
+.hold-sum{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pblock{border-bottom:1px dashed var(--border)}
+.pblock:last-child{border-bottom:none}
+.prow{display:flex;align-items:center;gap:8px;padding:7px 0}
+.py{width:44px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--text)}
+.ptag{flex:1;min-width:0;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsel{flex:none;height:30px;padding:0 4px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--text);font-family:inherit;font-size:14px;font-weight:400;cursor:pointer}
+.gsel option{background:var(--panel-2);color:var(--text)}
+.ptag.off{color:var(--pink);font-weight:700}
+.pctl{display:flex;align-items:center;gap:8px}
+.pctl b{width:56px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--cyan)}
+.pctl button{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--panel-2);color:var(--text);font-size:16px;font-weight:700;cursor:pointer}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--muted);margin-bottom:10px;white-space:nowrap}
+.legend i,.hbar i{display:inline-block}
+.legend i{width:8px;height:8px;border-radius:50%;margin-right:4px}
+.hrow{padding:8px 0;border-bottom:1px dashed var(--border)}
+.hhead{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;white-space:nowrap}
+.hhead .hl{flex:none;white-space:nowrap}
+.hhead small{font-size:13px;font-weight:400;color:var(--muted);margin-left:5px}
+.hhead b{flex:none;margin-left:8px;font-size:13px;color:var(--text)}
+.hbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#363642;margin:6px 0 4px}
+.hbar i{height:100%}
+.hbar i.last{border-radius:0 5px 5px 0}
+.c1{background:#F57FA6}.c2{background:#B39DFF}.c3{background:var(--yellow);opacity:0.85}
+.hsub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap}
+.dline{padding:6px 0;font-size:12px;color:var(--muted);white-space:nowrap}
+.dline b{display:block;color:var(--text);font-size:13px}
+.tabbar{display:flex;margin:0 0 14px;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:10;background:var(--bg)}
+.view-btn{flex:1;height:46px;padding:0 6px;background:transparent;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--muted);font-family:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.view-btn.active{color:var(--cyan);border-bottom-color:var(--cyan);background:linear-gradient(to bottom,rgba(142,217,240,0),rgba(142,217,240,0.12))}
+.view-btn[data-view="hold"].active{color:var(--yellow);border-bottom-color:var(--yellow);background:linear-gradient(to bottom,rgba(245,216,140,0),rgba(245,216,140,0.12))}
+#viewYear{--acc:var(--cyan)}
+#viewHold{--acc:var(--yellow)}
+.view-head{display:flex;align-items:center;height:38px;margin:0 0 14px;padding:0 12px;border-left:3px solid var(--acc);background:rgba(255,255,255,0.03);border-radius:0 8px 8px 0;font-size:12px;color:var(--muted)}
+.view-head b,.view-head span{display:block;line-height:1.3;font-family:inherit;font-size:12px}
+.view-head b{flex:none;color:var(--acc);margin-right:8px;white-space:nowrap}
+.view-head span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewYear .card{border-top:2px solid rgba(142,217,240,0.35)}
+#viewHold .card{border-top:2px solid rgba(245,216,140,0.35)}
+@media (max-width:360px){.hhead,.hhead small,.hhead b{font-size:12px}}
 @media (max-width:480px){body{padding:16px 12px 40px}.card{padding:18px 14px}.div-card{padding:12px 14px 12px 16px}.div-card-name,.div-card-result,.div-card-result .pct{font-size:15px}.div-card-result .amt{font-size:12px}.div-card-row{gap:28px}.div-card-label{font-size:10px}.div-card-value{font-size:12px}}
 </style>
 </head>
 <body>
 <div class="container">
   <header><div class="badge" id="badgeDisplay">OPI 계산기 (26년도 기준)</div></header>
+
+  <div class="tabbar" role="tablist">
+    <button class="view-btn active" data-view="year" type="button">해당 연도 지급 예상</button>
+    <button class="view-btn" data-view="hold" type="button">연도별 보유 금액</button>
+  </div>
+
+  <div id="viewYear">
+  <div class="view-head"><b>지급 예상</b><span>한 해 지급 계산</span></div>
 
   <div class="card">
     <div class="field">
@@ -287,6 +335,44 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     * 분배식: 부문풀=전원 균등, 사업부풀=가중인원 비례<br>
     * 재원 = 영업이익 × 10.5%<br>
     * 영업이익 200조 이상 시 특별성과급 지급
+  </div>
+  </div>
+
+  <div id="viewHold" style="display:none">
+    <div class="view-head"><b>보유 금액</b><span>연도별 누적 추정</span></div>
+    <div class="card">
+      <div class="card-title">내 정보</div>
+      <div class="field">
+        <div class="field-row"><span class="field-label">내 연봉</span><span class="field-value green" id="holdSalaryDisplay">8,000만원</span></div>
+        <input type="range" id="holdSalarySlider" class="green" min="5000" max="20000" step="500" value="8000">
+        <div class="slider-scale"><span>5,000</span><span>10,000</span><span>15,000</span><span>20,000</span></div>
+      </div>
+      <div class="field">
+        <div class="field-row"><span class="field-label">CL4 대상자</span></div>
+        <div class="cl4-selector">
+          <button class="cl4-btn cyan active" data-hcl4="no" type="button">아니오</button>
+          <button class="cl4-btn cyan" data-hcl4="yes" type="button">예</button>
+        </div>
+      </div>
+      <div class="tax-note hold-sum" id="holdSummary">—</div>
+    </div>
+    <div class="card">
+      <div class="card-title">귀속연도별 영업이익 추정 <span class="card-title-note">*CL4 고과 선택</span></div>
+      <div id="holdProfits"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">연도별 보유 금액 <span class="card-title-note">*연말 기준 · 억원</span></div>
+      <label class="chk" style="margin:0 0 12px"><input type="checkbox" id="holdSellChk"><span>매도 가능 주식 즉시 매도 (현금 표시)</span></label>
+      <div class="legend"><span><i class="c1"></i>현금</span><span id="legSell"><i class="c2"></i>주식(매도 가능)</span><span><i class="c3"></i>주식(매도 제한)</span></div>
+      <div id="holdRows"></div>
+      <button class="sec-btn" type="button" data-target="holdDetail"><span class="sec-title">귀속연도별 지급 내역 (세후)</span><span class="arrow">▾</span></button>
+      <div class="fold" id="holdDetail"><div id="holdDetailRows"></div></div>
+    </div>
+    <div class="footer-note">
+      * 영업이익: 삼성전자 연결 기준 증권가 전망 (2026 약 370조: 노조 추정 기준 · 2027 약 553조: 에프앤가이드 10월 · 2028 약 469조: 에프앤가이드 7월), 2029~30은 임의 가정치<br>
+      * 귀속연도 k의 OPI1은 k+1년 1월 말(현금), OPI2는 k+1년 3월 말~4월 초(세후 전액 주식, 1/3씩 즉시·1년·2년 후 매도 가능), 정산은 k+2년 초 현금 가정<br>
+      * 매도 없이 전액 보유 가정 · 주가 변동, 배당, 연봉 인상 미반영 · 세율/요율은 2027년 기준을 전 기간 동일 적용
+    </div>
   </div>
 </div>
 
@@ -472,6 +558,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     $('myDeductDisplay').textContent = fmt(margTotal) + ' (' + deductPct + '%)';
     $('myNetDisplay').textContent = fmt(finalNet);
     $('settleDisplay').textContent = fmtSigned(settle);
+    renderHold();
   }
 
   // ── 이벤트 ──
@@ -568,6 +655,155 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
       }
       lastValue = v;
     }, true);
+  });
+
+
+  // ───────── 연도별 보유 금액 추정 ─────────
+  const holdData = [
+    {y: 2026, v: 370, g: '가', tag: '컨센서스'},
+    {y: 2027, v: 550, g: '가', tag: '컨센서스'},
+    {y: 2028, v: 470, g: '가', tag: '에프앤가이드'},
+    {y: 2029, v: 400, g: '가', tag: '가정'},
+    {y: 2030, v: 350, g: '가', tag: '가정'}
+  ];
+  const sumDed = o => o.incomeTax + o.localTax + o.np + o.hi + o.ltc + o.emp;
+  const DIV_NAME = {mem: '메모리', com: '공통', lep: '비메모리'};
+  const eok = n => (n / 1e4).toFixed(1);
+
+  // 귀속연도 year, 영업이익 profit(조) 일 때 내 성과급 (첫 탭의 내 정보 사용)
+  const GRADE_MULT = {'가': 1.4, '나': 1.2, '다': 1.0};
+  function mineFor(profit, year, grade) {
+    const active = profit >= triggerByYear(year);
+    const fund = active ? profit * (RATE / 100) * 1e8 : 0;
+    const dept = fund * (DEPT_RATIO / 10) / (MEM_HEAD + COM_HEAD + LEP_HEAD);
+    const unit = fund * (DIV_RATIO / 10) / (MEM_HEAD * MEM_R + COM_HEAD * COM_R + LEP_HEAD * LEP_R);
+    const divAmt = myDiv === 'mem' ? dept + unit * MEM_R : myDiv === 'com' ? dept + unit * COM_R : dept + unit * LEP_R;
+    const salary = parseInt(mySalarySlider.value);
+    const opi = salary * parseInt(myOpiRateSlider.value) / 100;
+    const bonus = salary * divAmt / SALARY;
+    const cl4 = (opi + bonus) * ((isCl4 ? GRADE_MULT[grade] : 1.0) - 1);
+    const stock = bonus + cl4;
+    const gross = opi + stock;
+    const base = sumDed(calcAllDeductions(salary));
+    const marg = sumDed(calcAllDeductions(salary + gross)) - base;
+    const d1 = sumDed(calcAllDeductions(salary + opi)) - base;
+    const d2 = marg - d1;
+    const wh = stock * WH_RATE;
+    const ins = payInsChk.checked ? stock * INS_PAY_RATE : 0;
+    return {active, gross, cash: opi - d1, stockNet: Math.max(0, stock - wh - ins), settle: wh + ins - d2};
+  }
+
+  // CL4 상태를 두 탭의 버튼에 동기화
+  function syncCl4UI() {
+    document.querySelectorAll('[data-cl4]').forEach(b => b.classList.toggle('active', (b.dataset.cl4 === 'yes') === isCl4));
+    document.querySelectorAll('[data-hcl4]').forEach(b => b.classList.toggle('active', (b.dataset.hcl4 === 'yes') === isCl4));
+    document.querySelectorAll('[data-grade]').forEach(b => b.classList.toggle('active', isCl4 && b.dataset.grade === cl4Grade));
+    document.querySelectorAll('.cl4-grade-field').forEach(f => f.classList.toggle('hidden', !isCl4));
+    $('cl4GradeDisplay').textContent = isCl4 ? cl4Grade : '—';
+  }
+
+  function computeHold() {
+    const rows = holdData.map(it => Object.assign({y: it.y, v: it.v, g: it.g}, mineFor(it.v, it.y, it.g)));
+    const sellNow = $('holdSellChk').checked;      // 매도 가능해진 주식을 바로 팔아 현금으로 보유
+    const first = rows[0].y + 1, last = rows[rows.length - 1].y + 3;
+    const ends = [];
+    for (let Y = first; Y <= last; Y++) {
+      let cash = 0, sell = 0, lock = 0;
+      rows.forEach(r => {
+        const p = r.y + 1;                       // 지급 연도
+        if (p <= Y) cash += r.cash;              // OPI1 현금 (1월 말)
+        if (p + 1 <= Y) cash += r.settle;        // 정산 (이듬해 초)
+        if (p <= Y) for (let k = 0; k < 3; k++) {
+          if (p + k <= Y) { if (sellNow) cash += r.stockNet / 3; else sell += r.stockNet / 3; }
+          else lock += r.stockNet / 3;
+        }
+      });
+      ends.push({Y, cash, sell, lock, total: cash + sell + lock});
+    }
+    return {rows, ends};
+  }
+
+  function renderHold() {
+    const salary = parseInt(mySalarySlider.value);
+    $('holdSalarySlider').value = mySalarySlider.value;
+    $('holdSalaryDisplay').textContent = salary.toLocaleString('ko-KR') + '만원';
+    syncCl4UI();
+    $('holdSummary').textContent = '첫 탭 설정: ' + DIV_NAME[myDiv] + ' · 기존 OPI ' + myOpiRateSlider.value + '% · 보험료 ' +
+      (payInsChk.checked ? '일괄공제' : '후정산');
+
+    $('holdProfits').innerHTML = holdData.map((it, i) => {
+      const off = it.v < triggerByYear(it.y);
+      const sel = isCl4
+        ? '<select class="gsel" data-gi="' + i + '" aria-label="고과">' +
+          ['가', '나', '다'].map(g => '<option value="' + g + '"' + (it.g === g ? ' selected' : '') + '>' + g + '</option>').join('') + '</select>'
+        : '';
+      return '<div class="pblock"><div class="prow"><span class="py">' + it.y + '</span><span class="ptag' + (off ? ' off' : '') + '">' +
+        (off ? '미지급' : it.tag) + '</span>' + sel + '<span class="pctl"><button type="button" data-i="' + i + '" data-d="-10">−</button><b>' +
+        it.v + '조</b><button type="button" data-i="' + i + '" data-d="10">+</button></span></div></div>';
+    }).join('');
+
+    const {rows, ends} = computeHold();
+    const sellNow = $('holdSellChk').checked;
+    $('legSell').style.display = sellNow ? 'none' : '';
+    const max = Math.max(1, ...ends.map(e => e.total));
+    $('holdRows').innerHTML = ends.map(e => {
+      const w = v => Math.max(0, v) / max * 100;
+      // 값이 있는 가장 오른쪽 구간은 끝을 둥글게
+      const parts = [['c1', e.cash], ['c2', e.sell], ['c3', e.lock]].map(x => [x[0], w(x[1])]);
+      let last = -1;
+      parts.forEach((x, i) => { if (x[1] > 0.01) last = i; });
+      const bar = parts.map((x, i) => '<i class="' + x[0] + (i === last ? ' last' : '') + '" style="width:' + x[1] + '%"></i>').join('');
+      const sub = '현금 ' + eok(e.cash) + (sellNow ? '' : '·가능 ' + eok(e.sell)) + '·제한 ' + eok(e.lock);
+      return '<div class="hrow"><div class="hhead"><span class="hl">' + e.Y + '년 말<small>(' + sub + ')</small></span><b>' +
+        eok(e.total) + '억</b></div><div class="hbar">' + bar + '</div></div>';
+    }).join('');
+
+    $('holdDetailRows').innerHTML = rows.map(r =>
+      '<div class="dline"><b>' + r.y + ' 귀속 · ' + r.v + '조 · ' + (r.y + 1) + '년 지급' + (isCl4 ? ' · 고과 ' + r.g : '') + (r.active ? '' : ' (미지급)') + '</b>' +
+      '현금 ' + eok(r.cash) + '억 · 주식 ' + eok(r.stockNet) + '억 · 정산 ' + (r.settle >= 0 ? '+' : '−') + eok(Math.abs(r.settle)) + '억</div>'
+    ).join('');
+  }
+
+  $('holdProfits').addEventListener('click', e => {
+    const b = e.target.closest ? e.target.closest('button[data-i]') : null;
+    if (!b) return;
+    const it = holdData[parseInt(b.dataset.i)];
+    it.v = Math.max(0, it.v + parseInt(b.dataset.d));
+    renderHold();
+  });
+  $('holdProfits').addEventListener('change', e => {
+    const s = e.target;
+    if (!s || !s.dataset || s.dataset.gi === undefined) return;
+    holdData[parseInt(s.dataset.gi)].g = s.value;
+    renderHold();
+  });
+
+  $('holdSellChk').addEventListener('change', renderHold);
+
+  // 보유 금액 탭의 연봉 / CL4 / 고과 (첫 탭과 같은 값을 공유)
+  $('holdSalarySlider').addEventListener('input', () => {
+    mySalarySlider.value = $('holdSalarySlider').value;
+    recalc();
+  });
+  document.querySelectorAll('[data-hcl4]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const yes = btn.dataset.hcl4 === 'yes';
+      if (yes === isCl4) return;
+      isCl4 = yes;
+      cl4Grade = '다';
+      cl4Multiplier = 1.0;
+      recalc();
+    });
+  });
+  // 상단 탭 전환
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $('viewYear').style.display = btn.dataset.view === 'year' ? '' : 'none';
+      $('viewHold').style.display = btn.dataset.view === 'hold' ? '' : 'none';
+      renderHold();
+    });
   });
 
   recalc();
