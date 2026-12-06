@@ -14,7 +14,7 @@
 body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);background-image:radial-gradient(circle at 20% 0%,rgba(142,217,240,0.06) 0%,transparent 40%),radial-gradient(circle at 80% 100%,rgba(245,168,197,0.04) 0%,transparent 40%);color:var(--text);min-height:100vh;padding:24px 16px 60px;-webkit-font-smoothing:antialiased}
 .container{max-width:720px;margin:0 auto}
 header{text-align:center;margin-bottom:28px}
-.badge{display:inline-block;padding:6px 16px;border:1px solid var(--cyan);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.18em;color:var(--cyan);margin-bottom:14px}
+.badge{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:236px;max-width:100%;height:30px;padding:0 10px;border:1px solid var(--cyan);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.18em;color:var(--cyan);margin-bottom:14px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
 .card-title{white-space:nowrap;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0.08em;margin-bottom:18px;text-transform:uppercase}
 .card-title-note{color:var(--green);font-size:11px;font-weight:400;letter-spacing:0.02em;text-transform:none;margin-left:6px}
@@ -156,7 +156,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 </head>
 <body>
 <div class="container">
-  <header><div class="badge" id="badgeDisplay">OPI 계산기 (26년도 기준)</div></header>
+  <header><div class="badge" id="badgeDisplay">OPI 계산기 · 지급 예상</div></header>
 
   <div class="tabbar" role="tablist">
     <button class="view-btn active" data-view="year" type="button">해당 연도 지급 예상</button>
@@ -178,8 +178,8 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 
   <div class="card">
     <div class="field">
-      <div class="field-row"><span class="field-label">영업이익</span><span class="field-value" id="profitDisplay">400조</span></div>
-      <input type="range" id="profitSlider" min="100" max="700" step="10" value="400">
+      <div class="field-row"><span class="field-label">영업이익</span><span class="field-value" id="profitDisplay">380조</span></div>
+      <input type="range" id="profitSlider" min="100" max="700" step="10" value="380">
       <div class="slider-scale"><span>100조</span><span>300조</span><span>500조</span><span>700조</span></div>
     </div>
     <div class="fixed-info">
@@ -191,7 +191,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     </div>
     <div class="total-fund">
       <span class="total-fund-label">총 재원</span>
-      <span class="total-fund-value"><span id="totalTrillion">42.0조</span><small id="totalOk"></small></span>
+      <span class="total-fund-value"><span id="totalTrillion">39.9조</span><small id="totalOk"></small></span>
     </div>
   </div>
 
@@ -369,7 +369,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
       <div class="fold" id="holdDetail"><div id="holdDetailRows"></div></div>
     </div>
     <div class="footer-note">
-      * 영업이익: 삼성전자 연결 기준 증권가 전망 (2026 약 370조: 노조 추정 기준 · 2027 약 553조: 에프앤가이드 10월 · 2028 약 469조: 에프앤가이드 7월), 2029~30은 임의 가정치<br>
+      * 영업이익: 2026~28은 컨센서스(382.7조 · 614.0조 · 662.9조)를 10조 단위로 반올림한 값, 2029~30은 컨센서스 미확인이라 450조로 가정 (2029년을 이익 정점 이후 하락 시점으로 본 점 참고)<br>
       * 귀속연도 k의 OPI1은 k+1년 1월 말(현금), OPI2는 k+1년 3월 말~4월 초(세후 전액 주식, 1/3씩 즉시·1년·2년 후 매도 가능), 정산은 k+2년 초 현금 가정<br>
       * 매도 없이 전액 보유 가정 · 주가 변동, 배당, 연봉 인상 미반영 · 세율/요율은 2027년 기준을 전 기간 동일 적용
     </div>
@@ -441,6 +441,10 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   document.querySelectorAll('.insRateLabel').forEach(el => { el.textContent = (INS_PAY_RATE * 100).toFixed(2) + '%'; });
 
   let selectedYear = 2026;
+  let currentView = 'year';
+  const updateBadge = () => {
+    $('badgeDisplay').textContent = 'OPI 계산기 · ' + (currentView === 'year' ? '지급 예상' : '보유 금액');
+  };
   const RATE = 10.5, DEPT_RATIO = 4, DIV_RATIO = 6;
   const MEM_HEAD = 27400, COM_HEAD = 29000, LEP_HEAD = 20900;
   const MEM_R = 1.0, COM_R = 0.7, LEP_R = 0.0;
@@ -456,7 +460,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     const isActive = profit >= trigger;
 
     $('profitDisplay').textContent = profit + '조';
-    $('badgeDisplay').textContent = 'OPI 계산기 (' + (selectedYear === 2026 ? '26~28' : '29+') + '년도 기준)';
+    updateBadge();
     $('fixedTriggerValue').textContent = '≥ ' + trigger + '조';
 
     const totalFund = isActive ? profit * (RATE / 100) : 0;     // 조
@@ -660,11 +664,11 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 
   // ───────── 연도별 보유 금액 추정 ─────────
   const holdData = [
-    {y: 2026, v: 370, g: '가', tag: '컨센서스'},
-    {y: 2027, v: 550, g: '가', tag: '컨센서스'},
-    {y: 2028, v: 470, g: '가', tag: '에프앤가이드'},
-    {y: 2029, v: 400, g: '가', tag: '가정'},
-    {y: 2030, v: 350, g: '가', tag: '가정'}
+    {y: 2026, v: 380, g: '가', tag: '컨센서스'},
+    {y: 2027, v: 610, g: '가', tag: '컨센서스'},
+    {y: 2028, v: 660, g: '가', tag: '컨센서스'},
+    {y: 2029, v: 450, g: '가', tag: '가정'},
+    {y: 2030, v: 450, g: '가', tag: '가정'}
   ];
   const sumDed = o => o.incomeTax + o.localTax + o.np + o.hi + o.ltc + o.emp;
   const DIV_NAME = {mem: '메모리', com: '공통', lep: '비메모리'};
@@ -800,6 +804,8 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     btn.addEventListener('click', () => {
       document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      currentView = btn.dataset.view;
+      updateBadge();
       $('viewYear').style.display = btn.dataset.view === 'year' ? '' : 'none';
       $('viewHold').style.display = btn.dataset.view === 'hold' ? '' : 'none';
       renderHold();
