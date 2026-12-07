@@ -117,7 +117,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .my-result-row{gap:8px}
 .my-result-row>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .my-result-row>span:last-child{white-space:nowrap}
-.hold-sum{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hold-sum{font-size:13px;color:#6f727e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pblock{border-bottom:1px dashed var(--border)}
 .pblock:last-child{border-bottom:none}
 .prow{display:flex;align-items:center;gap:8px;padding:7px 0}
@@ -156,6 +156,10 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .view-head span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #viewYear .card{border-top:2px solid rgba(142,217,240,0.35)}
 #viewHold .card{border-top:2px solid rgba(245,216,140,0.35)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.seg-btn{height:32px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.seg-btn.active{border-color:var(--yellow);color:var(--yellow);background:rgba(245,216,140,0.12)}
+.hnote{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap}
 @media (max-width:360px){.hhead,.hhead small,.hhead b{font-size:12px}}
 @media (max-width:480px){body{padding:16px 12px 40px}.card{padding:18px 14px}.div-card{padding:12px 14px 12px 16px}.div-card-name,.div-card-result,.div-card-result .pct{font-size:15px}.div-card-result .amt{font-size:12px}.div-card-row{gap:28px}.div-card-label{font-size:10px}.div-card-value{font-size:12px}}
 </style>
@@ -199,7 +203,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     </div>
     <div class="total-fund">
       <div class="tf-row"><span class="total-fund-label">총 재원</span><span class="total-fund-value"><span id="totalTrillion">39.9조</span><small id="totalOk"></small></span></div>
-      <label class="fi-chk"><input type="checkbox" id="netProfitChk"><span class="fixed-info-label">영업이익에 재원 <span class="fixed-info-value yellow">10.5%</span> 기반영</span></label>
+      <label class="fi-chk"><input type="checkbox" id="netProfitChk"><span class="fixed-info-label">재원 <span class="fixed-info-value yellow">10.5%</span> 영업이익에 선반영</span></label>
     </div>
   </div>
 
@@ -294,8 +298,9 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
       <div class="fold" id="secGross">
         <div class="my-result-row"><span>연봉 대비</span><span id="salaryPctDisplay">0배</span></div>
         <div class="my-result-row"><span>OPI1 · 1월 말 · 현금</span><span id="myOpiDisplay">0만원</span></div>
+        <div class="my-result-row" id="cl4Extra1Row" style="display:none"><span>└ CL4 가산 <span class="cl4-mult-label" id="cl4MultLabel1">(다)</span></span><span id="myCl4Extra1Display">0만원</span></div>
         <div class="my-result-row"><span>OPI2 · 3월말~4월초 · 주식</span><span id="myBonusDisplay">0만원</span></div>
-        <div class="my-result-row" id="cl4ExtraRow" style="display:none"><span>└ CL4 가산 <span class="cl4-mult-label" id="cl4MultLabel">(다)</span> · OPI2 포함</span><span id="myCl4ExtraDisplay">0만원</span></div>
+        <div class="my-result-row" id="cl4ExtraRow" style="display:none"><span>└ CL4 가산 <span class="cl4-mult-label" id="cl4MultLabel">(다)</span></span><span id="myCl4ExtraDisplay">0만원</span></div>
       </div>
 
       <button class="sec-btn" type="button" data-target="secDeduct"><span class="sec-title">총 공제액</span><span class="sec-val pink" id="myDeductDisplay">0만원 (0%)</span><span class="arrow">▾</span></button>
@@ -341,7 +346,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     * 4대보험 (2027년 가정): 국민연금 5.0% (상한 월 659만원) · 건강보험 3.595% (상한 월 약 1.28억원) · 장기요양 건보료의 13.14% · 고용보험 0.9%<br>
     * 인적공제·세액공제, 4대보험료 소득공제 등 개인별 공제는 미반영<br>
     * 분배식: 부문풀=전원 균등, 사업부풀=가중인원 비례<br>
-    * 재원 = 영업이익 × 10.5% (기반영 체크 시 차감 전 = 발표값 ÷ 0.895로 환산, 지급 조건은 발표값 기준)<br>
+    * 재원 = 영업이익 × 10.5% (선반영 체크 시 차감 전 = 발표값 ÷ 0.895로 환산, 지급 조건은 발표값 기준)<br>
     * 영업이익 200조 이상 시 특별성과급 지급
   </div>
   </div>
@@ -367,20 +372,24 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     <div class="card">
       <div class="card-title">귀속연도별 영업이익 추정 <span class="card-title-note">*CL4 고과 선택</span></div>
       <div id="holdProfits"></div>
-      <label class="fi-chk" style="margin-top:10px"><input type="checkbox" id="holdNetChk"><span class="fixed-info-label">영업이익에 재원 <span class="fixed-info-value yellow">10.5%</span> 기반영</span></label>
+      <label class="fi-chk" style="margin-top:10px"><input type="checkbox" id="holdNetChk"><span class="fixed-info-label">재원 <span class="fixed-info-value yellow">10.5%</span> 영업이익에 선반영</span></label>
     </div>
     <div class="card">
       <div class="card-title">연도별 보유 금액 <span class="card-title-note">*연말 기준 · 억원</span></div>
-      <label class="chk" style="margin:0 0 12px"><input type="checkbox" id="holdSellChk"><span>매도 가능 주식 즉시 매도 (현금 표시)</span></label>
-      <div class="legend"><span><i class="c1"></i>현금</span><span id="legSell"><i class="c2"></i>주식(매도 가능)</span><span><i class="c3"></i>주식(매도 제한)</span></div>
+      <div class="seg" id="holdBasisSeg">
+        <button class="seg-btn active" type="button" data-basis="net">세후</button>
+        <button class="seg-btn" type="button" data-basis="gross">세전</button>
+      </div>
+      <label class="chk" id="holdSellRow" style="margin:0 0 12px"><input type="checkbox" id="holdSellChk"><span>매도 가능 주식 즉시 매도 (현금 표시)</span></label>
+      <div class="legend" id="holdLegend"></div>
       <div id="holdRows"></div>
-      <button class="sec-btn" type="button" data-target="holdDetail"><span class="sec-title">귀속연도별 지급 내역 (세후)</span><span class="arrow">▾</span></button>
+      <button class="sec-btn" type="button" data-target="holdDetail"><span class="sec-title" id="holdDetailTitle">귀속연도별 지급 내역 (세후)</span><span class="arrow">▾</span></button>
       <div class="fold" id="holdDetail"><div id="holdDetailRows"></div></div>
     </div>
     <div class="footer-note">
       * 영업이익: 2026~28은 컨센서스(382.7조 · 614.0조 · 662.9조)를 10조 단위로 반올림한 값, 2029~30은 컨센서스 미확인이라 450조로 가정 (2029년을 이익 정점 이후 하락 시점으로 본 점 참고)<br>
       * 귀속연도 k의 OPI1은 k+1년 1월 말(현금), OPI2는 k+1년 3월 말~4월 초(세후 전액 주식, 1/3씩 즉시·1년·2년 후 매도 가능), 정산은 k+2년 초 현금 가정<br>
-      * 재원 기반영: 체크 시 입력한 영업이익을 재원 차감 후 수치로 보고 ÷0.895로 환산 (첫 탭 설정과 별개로 동작)<br>
+      * 재원 선반영: 체크 시 입력한 영업이익을 재원 차감 후 수치로 보고 ÷0.895로 환산 (첫 탭 설정과 별개로 동작)<br>
       * 매도 없이 전액 보유 가정 · 주가 변동, 배당, 연봉 인상 미반영 · 세율/요율은 2027년 기준을 전 기간 동일 적용
     </div>
   </div>
@@ -468,7 +477,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   function recalc() {
     const profit = parseFloat(profitSlider.value);
     const trigger = triggerByYear(selectedYear);
-    // 기반영: 발표 영업이익이 성과급 재원(10.5%) 차감 후 수치 → 차감 전 = 발표값 / (1 - 10.5%)
+    // 선반영: 발표 영업이익이 성과급 재원(10.5%) 차감 후 수치 → 차감 전 = 발표값 / (1 - 10.5%)
     const baseProfit = netProfitChk.checked ? profit / (1 - RATE / 100) : profit;
     const isActive = profit >= trigger;   // 지급 조건은 발표 영업이익 기준
 
@@ -517,9 +526,12 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 
     const myOpi = mySalary * (myOpiRate / 100);
     const myBonus = mySalary * myDivPct;
-    const myCl4Extra = (myOpi + myBonus) * (cl4Multiplier - 1);
-    const gross = myOpi + myBonus + myCl4Extra;       // 세전 합계
-    const stock = myBonus + myCl4Extra;               // 특별성과급분 (지급일 원천징수·주식 지급 대상)
+    // CL4 고과 배수는 OPI1(현금)과 OPI2(주식) 모두에 적용
+    const myCl4Extra1 = myOpi * (cl4Multiplier - 1);      // OPI1 가산 (1월 말, 현금)
+    const myCl4Extra = myBonus * (cl4Multiplier - 1);     // OPI2 가산 (4월 초, 주식)
+    const opi1 = myOpi + myCl4Extra1;
+    const gross = opi1 + myBonus + myCl4Extra;            // 세전 합계
+    const stock = myBonus + myCl4Extra;                   // OPI2 (지급일 원천징수·주식 지급 대상)
 
     // ── 최종 추정: 연봉+성과급 합산 한계세 ──
     const base = calcAllDeductions(mySalary);
@@ -538,16 +550,18 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     const stockNet = Math.max(0, stock - wh - payIns);
     // OPI1(1월 말)을 연봉 위에 먼저 쌓고, OPI2(4월 초)는 그 위에 쌓는 순차 한계 배분
     const sumD = o => o.incomeTax + o.localTax + o.np + o.hi + o.ltc + o.emp;
-    const d1 = sumD(calcAllDeductions(mySalary + myOpi)) - sumD(base);
+    const d1 = sumD(calcAllDeductions(mySalary + opi1)) - sumD(base);
     const d2 = margTotal - d1;
-    const cashNet = myOpi - d1;                        // OPI1 현금 (1월 말)
+    const cashNet = opi1 - d1;                        // OPI1 현금 (1월 말)
     const settle = wh + payIns - d2;                   // + 환급 / − 추가납부
 
     $('myOpiDisplay').textContent = fmt(myOpi);
     $('myBonusDisplay').textContent = fmt(myBonus);
+    $('cl4Extra1Row').style.display = isCl4 ? 'flex' : 'none';
     $('cl4ExtraRow').style.display = isCl4 ? 'flex' : 'none';
     if (isCl4) {
-      $('cl4MultLabel').textContent = '(' + cl4Grade + ')';
+      $('cl4MultLabel1').textContent = $('cl4MultLabel').textContent = '(' + cl4Grade + ')';
+      $('myCl4Extra1Display').textContent = fmt(myCl4Extra1);
       $('myCl4ExtraDisplay').textContent = fmt(myCl4Extra);
     }
     $('myTotalDisplay').textContent = fmt(gross);
@@ -689,6 +703,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   const eok = n => (n / 1e4).toFixed(1);
 
   // 귀속연도 year, 영업이익 profit(조) 일 때 내 성과급 (첫 탭의 내 정보 사용)
+  let holdBasis = 'net';                       // 'net' 세후 / 'gross' 세전
   const GRADE_MULT = {'가': 1.4, '나': 1.2, '다': 1.0};
   function mineFor(profit, year, grade) {
     const active = profit >= triggerByYear(year);
@@ -700,16 +715,17 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     const salary = parseInt(mySalarySlider.value);
     const opi = salary * parseInt(myOpiRateSlider.value) / 100;
     const bonus = salary * divAmt / SALARY;
-    const cl4 = (opi + bonus) * ((isCl4 ? GRADE_MULT[grade] : 1.0) - 1);
-    const stock = bonus + cl4;
-    const gross = opi + stock;
+    const mult = isCl4 ? GRADE_MULT[grade] : 1.0;      // 고과 배수: OPI1(현금) · OPI2(주식) 모두 적용
+    const opi1 = opi * mult;
+    const stock = bonus * mult;
+    const gross = opi1 + stock;
     const base = sumDed(calcAllDeductions(salary));
     const marg = sumDed(calcAllDeductions(salary + gross)) - base;
-    const d1 = sumDed(calcAllDeductions(salary + opi)) - base;
+    const d1 = sumDed(calcAllDeductions(salary + opi1)) - base;
     const d2 = marg - d1;
     const wh = stock * WH_RATE;
     const ins = payInsChk.checked ? stock * INS_PAY_RATE : 0;
-    return {active, gross, cash: opi - d1, stockNet: Math.max(0, stock - wh - ins), settle: wh + ins - d2};
+    return {active, gross, opi1, stock, cash: opi1 - d1, stockNet: Math.max(0, stock - wh - ins), settle: wh + ins - d2};
   }
 
   // CL4 상태를 두 탭의 버튼에 동기화
@@ -727,17 +743,17 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     const first = rows[0].y + 1, last = rows[rows.length - 1].y + 3;
     const ends = [];
     for (let Y = first; Y <= last; Y++) {
-      let cash = 0, sell = 0, lock = 0;
+      let cash = 0, sell = 0, lock = 0, g1 = 0, g2 = 0;
       rows.forEach(r => {
         const p = r.y + 1;                       // 지급 연도
-        if (p <= Y) cash += r.cash;              // OPI1 현금 (1월 말)
+        if (p <= Y) { cash += r.cash; g1 += r.opi1; g2 += r.stock; }   // OPI1 현금 (1월 말) / 세전 누적
         if (p + 1 <= Y) cash += r.settle;        // 정산 (이듬해 초)
         if (p <= Y) for (let k = 0; k < 3; k++) {
           if (p + k <= Y) { if (sellNow) cash += r.stockNet / 3; else sell += r.stockNet / 3; }
           else lock += r.stockNet / 3;
         }
       });
-      ends.push({Y, cash, sell, lock, total: cash + sell + lock});
+      ends.push({Y, cash, sell, lock, g1, g2, total: cash + sell + lock});
     }
     return {rows, ends};
   }
@@ -762,24 +778,46 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     }).join('');
 
     const {rows, ends} = computeHold();
-    const sellNow = $('holdSellChk').checked;
-    $('legSell').style.display = sellNow ? 'none' : '';
-    const max = Math.max(1, ...ends.map(e => e.total));
-    $('holdRows').innerHTML = ends.map(e => {
-      const w = v => Math.max(0, v) / max * 100;
-      // 값이 있는 가장 오른쪽 구간은 끝을 둥글게
-      const parts = [['c1', e.cash], ['c2', e.sell], ['c3', e.lock]].map(x => [x[0], w(x[1])]);
+    const pre = holdBasis === 'gross';                 // 세전 보기
+    const sellNow = $('holdSellChk').checked && !pre;
+    $('holdSellRow').style.display = pre ? 'none' : '';
+    $('holdLegend').innerHTML = pre
+      ? '<span><i class="c1"></i>OPI1 (현금)</span><span><i class="c2"></i>OPI2 (주식)</span>'
+      : '<span><i class="c1"></i>현금</span>' + (sellNow ? '' : '<span><i class="c2"></i>주식(매도 가능)</span>') +
+        '<span><i class="c3"></i>주식(매도 제한)</span>';
+
+    // 세전은 마지막 지급 연도(마지막 귀속연도 + 1)까지만 표시 (이후엔 세전 누적이 변하지 않음)
+    const list = pre ? ends.filter(e => e.Y <= rows[rows.length - 1].y + 1) : ends;
+    const max = Math.max(1, ...list.map(e => pre ? e.g1 + e.g2 : e.total));
+    const w = v => Math.max(0, v) / max * 100;
+    $('holdRows').innerHTML = list.map(e => {
+      let parts, sub, total, note = '';
+      if (pre) {
+        parts = [['c1', e.g1], ['c2', e.g2]];
+        total = e.g1 + e.g2;
+        sub = 'OPI1 ' + eok(e.g1) + '·OPI2 ' + eok(e.g2);
+        const cut = total > 0 ? Math.round((1 - e.total / total) * 100) : 0;
+        note = '<div class="hnote">세후 ' + eok(e.total) + '억 · 공제 ' + cut + '%</div>';
+      } else {
+        parts = [['c1', e.cash], ['c2', e.sell], ['c3', e.lock]];
+        total = e.total;
+        sub = '현금 ' + eok(e.cash) + (sellNow ? '' : '·가능 ' + eok(e.sell)) + '·제한 ' + eok(e.lock);
+      }
+      const ws = parts.map(x => [x[0], w(x[1])]);
       let last = -1;
-      parts.forEach((x, i) => { if (x[1] > 0.01) last = i; });
-      const bar = parts.map((x, i) => '<i class="' + x[0] + (i === last ? ' last' : '') + '" style="width:' + x[1] + '%"></i>').join('');
-      const sub = '현금 ' + eok(e.cash) + (sellNow ? '' : '·가능 ' + eok(e.sell)) + '·제한 ' + eok(e.lock);
+      ws.forEach((x, i) => { if (x[1] > 0.01) last = i; });
+      const bar = ws.map((x, i) => '<i class="' + x[0] + (i === last ? ' last' : '') + '" style="width:' + x[1] + '%"></i>').join('');
       return '<div class="hrow"><div class="hhead"><span class="hl">' + e.Y + '년 말<small>(' + sub + ')</small></span><b>' +
-        eok(e.total) + '억</b></div><div class="hbar">' + bar + '</div></div>';
+        eok(total) + '억</b></div><div class="hbar">' + bar + '</div>' + note + '</div>';
     }).join('');
 
+    $('holdDetailTitle').textContent = '귀속연도별 지급 내역 (' + (pre ? '세전' : '세후') + ')';
     $('holdDetailRows').innerHTML = rows.map(r =>
       '<div class="dline"><b>' + r.y + ' 귀속 · ' + r.v + '조 · ' + (r.y + 1) + '년 지급' + (isCl4 ? ' · 고과 ' + r.g : '') + (r.active ? '' : ' (미지급)') + '</b>' +
-      '현금 ' + eok(r.cash) + '억 · 주식 ' + eok(r.stockNet) + '억 · 정산 ' + (r.settle >= 0 ? '+' : '−') + eok(Math.abs(r.settle)) + '억</div>'
+      (pre
+        ? 'OPI1 ' + eok(r.opi1) + '억 · OPI2 ' + eok(r.stock) + '억 · 합계 ' + eok(r.gross) + '억'
+        : '현금 ' + eok(r.cash) + '억 · 주식 ' + eok(r.stockNet) + '억 · 정산 ' + (r.settle >= 0 ? '+' : '−') + eok(Math.abs(r.settle)) + '억')
+      + '</div>'
     ).join('');
   }
 
@@ -797,6 +835,14 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     renderHold();
   });
 
+  document.querySelectorAll('.seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      holdBasis = btn.dataset.basis;
+      renderHold();
+    });
+  });
   $('holdNetChk').addEventListener('change', renderHold);
   $('holdSellChk').addEventListener('change', renderHold);
 
