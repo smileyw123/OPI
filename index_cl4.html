@@ -168,6 +168,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .cmp-row.hd span:not(:first-child){font-family:inherit;font-size:13px;font-weight:700}
 .cmp-row.sub span:first-child{padding-left:8px}
 .cmp-row .cur,.cmp-row.hd .cur{color:var(--cyan)}
+.chk-flat{margin:0 0 4px;padding:4px 0 12px;background:none;border:none;border-bottom:1px dashed var(--border);border-radius:0}
 @media (max-width:360px){.hhead,.hhead small,.hhead b{font-size:12px}}
 @media (max-width:480px){body{padding:16px 12px 40px}.card{padding:18px 14px}.div-card{padding:12px 14px 12px 16px}.div-card-name,.div-card-result,.div-card-result .pct{font-size:15px}.div-card-result .amt{font-size:12px}.div-card-row{gap:28px}.div-card-label{font-size:10px}.div-card-value{font-size:12px}}
 </style>
@@ -266,6 +267,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   </div>
 
   <div class="card">
+    <div class="card-title">개인 설정</div>
     <div class="field">
       <div class="field-row"><span class="field-label">CL4 대상자</span></div>
       <div class="cl4-selector">
@@ -281,28 +283,29 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
         <button class="cl4-btn cyan" data-grade="다" type="button">다</button>
       </div>
     </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">내 성과급 계산 <span class="card-title-note" id="myDivNote">· 메모리 (위 탭)</span></div>
     <div class="field">
       <div class="field-row"><span class="field-label">내 연봉</span><span class="field-value green" id="mySalaryDisplay">8,000만원</span></div>
       <input type="range" id="mySalarySlider" class="green" min="5000" max="20000" step="500" value="8000">
       <div class="slider-scale"><span>5,000</span><span>10,000</span><span>15,000</span><span>20,000</span></div>
     </div>
     <div class="field">
-      <div class="field-row"><span class="field-label">기존 OPI 비율</span><span class="field-value yellow" id="myOpiRateDisplay">50%</span></div>
+      <div class="field-row"><span class="field-label">OPI1 비율</span><span class="field-value yellow" id="myOpiRateDisplay">50%</span></div>
       <input type="range" id="myOpiRateSlider" class="yellow" min="0" max="100" step="5" value="50">
       <div class="slider-scale"><span>0%</span><span>30%</span><span>60%</span><span>100%</span></div>
     </div>
+  </div>
 
-    <label class="chk">
-      <input type="checkbox" id="payInsChk" checked>
-      <span>보험료 지급일 일괄 공제 (<span class="insRateLabel">4.97%</span>)</span>
-    </label>
+  <div class="card">
+    <div class="card-title">내 성과급 계산 <span class="card-title-note" id="myDivNote">· 메모리 (위 탭)</span></div>
+
+
 
 
     <div class="my-result">
+      <label class="chk chk-flat">
+      <input type="checkbox" id="payInsChk" checked>
+      <span>보험료 지급일 일괄 공제 (<span class="insRateLabel">4.97%</span>)</span>
+    </label>
       <button class="sec-btn" type="button" data-target="secGross"><span class="sec-title">내 성과급 (세전)</span><span class="sec-val cyan" id="myTotalDisplay">0만원</span><span class="arrow">▾</span></button>
       <div class="fold" id="secGross">
         <div class="my-result-row"><span>연봉 대비</span><span id="salaryPctDisplay">0배</span></div>
@@ -801,7 +804,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     $('holdSalarySlider').value = mySalarySlider.value;
     $('holdSalaryDisplay').textContent = salary.toLocaleString('ko-KR') + '만원';
     syncCl4UI();
-    $('holdSummary').textContent = '첫 탭 설정: ' + DIV_NAME[myDiv] + ' · 기존 OPI ' + myOpiRateSlider.value + '% · 보험료 ' +
+    $('holdSummary').textContent = '첫 탭 설정: ' + DIV_NAME[myDiv] + ' · OPI1 ' + myOpiRateSlider.value + '% · 보험료 ' +
       (payInsChk.checked ? '일괄공제' : '후정산');
 
     $('holdProfits').innerHTML = holdData.map((it, i) => {
