@@ -160,6 +160,14 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
 .seg-btn{height:32px;border-radius:8px;border:1px solid var(--border);background:var(--panel-2);color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .seg-btn.active{border-color:var(--yellow);color:var(--yellow);background:rgba(245,216,140,0.12)}
 .hnote{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.cmp-box{margin-top:10px;padding:0 14px;background:var(--panel-2);border:1px solid var(--border);border-radius:10px}
+.cmp-box .fold{border-bottom:none;padding:2px 0 8px 0}
+.cmp-row{display:grid;grid-template-columns:78px repeat(3,1fr);gap:4px;align-items:center;padding:5px 0;font-size:12px;color:var(--muted);white-space:nowrap}
+.cmp-row span:not(:first-child){text-align:right;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:var(--text)}
+.cmp-row.hd{padding-bottom:7px;border-bottom:1px dashed var(--border);color:var(--muted)}
+.cmp-row.hd span:not(:first-child){font-family:inherit;font-size:13px;font-weight:700}
+.cmp-row.sub span:first-child{padding-left:8px}
+.cmp-row .cur,.cmp-row.hd .cur{color:var(--cyan)}
 @media (max-width:360px){.hhead,.hhead small,.hhead b{font-size:12px}}
 @media (max-width:480px){body{padding:16px 12px 40px}.card{padding:18px 14px}.div-card{padding:12px 14px 12px 16px}.div-card-name,.div-card-result,.div-card-result .pct{font-size:15px}.div-card-result .amt{font-size:12px}.div-card-row{gap:28px}.div-card-label{font-size:10px}.div-card-value{font-size:12px}}
 </style>
@@ -293,6 +301,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
       <span>보험료 지급일 일괄 공제 (<span class="insRateLabel">4.97%</span>)</span>
     </label>
 
+
     <div class="my-result">
       <button class="sec-btn" type="button" data-target="secGross"><span class="sec-title">내 성과급 (세전)</span><span class="sec-val cyan" id="myTotalDisplay">0만원</span><span class="arrow">▾</span></button>
       <div class="fold" id="secGross">
@@ -327,14 +336,18 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
         <div class="tax-note">정산: 환급(+) / 추가납부(−)</div>
       </div>
 
-      <button class="sec-btn open" type="button" data-target="secTime"><span class="sec-title">현금/주식</span><span class="sec-val" id="ratioDisplay">—</span><span class="arrow">▾</span></button>
-      <div class="fold open" id="secTime">
+      <button class="sec-btn" type="button" data-target="secTime"><span class="sec-title">현금/주식</span><span class="sec-val" id="ratioDisplay">—</span><span class="arrow">▾</span></button>
+      <div class="fold" id="secTime">
         <div class="my-result-row"><span>현금 (OPI1)</span><span id="cashTimeDisplay">0만원</span></div>
         <div class="my-result-row"><span>주식 (OPI2)</span><span id="stockTimeDisplay">0만원</span></div>
         <div class="my-result-row stock"><span>즉시 매도 가능 <span class="stock-share">1/3</span></span><span id="stock1Display">0만원</span></div>
         <div class="my-result-row stock"><span>1년 후 매도 가능 <span class="stock-share">1/3</span></span><span id="stock2Display">0만원</span></div>
         <div class="my-result-row stock"><span>2년 후 매도 가능 <span class="stock-share">1/3</span></span><span id="stock3Display">0만원</span></div>
       </div>
+    </div>
+    <div class="cmp-box" id="cmpWrap" style="margin-top:14px;display:none">
+      <button class="sec-btn" type="button" data-target="secCmp"><span class="sec-title">고과별 성과급 비교</span><span class="sec-val" style="color:var(--muted);font-size:13px">가 · 나 · 다</span><span class="arrow">▾</span></button>
+      <div class="fold" id="secCmp"><div class="cmp" id="cmpTable"></div></div>
     </div>
   </div>
 
@@ -590,6 +603,7 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     $('myNetDisplay').textContent = fmt(finalNet);
     $('settleDisplay').textContent = fmtSigned(settle);
     renderHold();
+    renderCmp();
   }
 
   // ── 이벤트 ──
@@ -705,9 +719,10 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
   // 귀속연도 year, 영업이익 profit(조) 일 때 내 성과급 (첫 탭의 내 정보 사용)
   let holdBasis = 'net';                       // 'net' 세후 / 'gross' 세전
   const GRADE_MULT = {'가': 1.4, '나': 1.2, '다': 1.0};
-  function mineFor(profit, year, grade) {
+  function mineFor(profit, year, grade, netBase) {
     const active = profit >= triggerByYear(year);
-    const baseProfit = $('holdNetChk').checked ? profit / (1 - RATE / 100) : profit;
+    const nb = netBase === undefined ? $('holdNetChk').checked : netBase;
+    const baseProfit = nb ? profit / (1 - RATE / 100) : profit;
     const fund = active ? baseProfit * (RATE / 100) * 1e8 : 0;
     const dept = fund * (DEPT_RATIO / 10) / (MEM_HEAD + COM_HEAD + LEP_HEAD);
     const unit = fund * (DIV_RATIO / 10) / (MEM_HEAD * MEM_R + COM_HEAD * COM_R + LEP_HEAD * LEP_R);
@@ -735,6 +750,29 @@ input[type="range"].green::-webkit-slider-thumb{background:var(--green);box-shad
     document.querySelectorAll('[data-grade]').forEach(b => b.classList.toggle('active', isCl4 && b.dataset.grade === cl4Grade));
     document.querySelectorAll('.cl4-grade-field').forEach(f => f.classList.toggle('hidden', !isCl4));
     $('cl4GradeDisplay').textContent = isCl4 ? cl4Grade : '—';
+  }
+
+  // 고과(가/나/다)별 성과급 비교 (지급 예상 탭, CL4일 때만)
+  function renderCmp() {
+    $('cmpWrap').style.display = isCl4 ? '' : 'none';
+    if (!isCl4) return;
+    const profit = parseFloat(profitSlider.value);
+    const gs = ['가', '나', '다'];
+    const rs = gs.map(g => mineFor(profit, selectedYear, g, netProfitChk.checked));
+    const man = n => Math.round(n).toLocaleString('ko-KR');
+    const defs = [
+      ['세전', r => r.gross, ''],
+      ['세후(최종)', r => r.cash + r.stockNet + r.settle, ''],
+      ['현금 OPI1', r => r.cash, ''],
+      ['주식 OPI2', r => r.stockNet, ''],
+      ['└ 즉시', r => r.stockNet / 3, 'sub'],
+      ['└ 1년 후', r => r.stockNet / 3, 'sub'],
+      ['└ 2년 후', r => r.stockNet / 3, 'sub']
+    ];
+    $('cmpTable').innerHTML =
+      '<div class="cmp-row hd"><span>(만원)</span>' + gs.map(g => '<span class="' + (g === cl4Grade ? 'cur' : '') + '">' + g + '</span>').join('') + '</div>' +
+      defs.map(d => '<div class="cmp-row ' + d[2] + '"><span>' + d[0] + '</span>' +
+        rs.map((r, i) => '<span class="' + (gs[i] === cl4Grade ? 'cur' : '') + '">' + man(d[1](r)) + '</span>').join('') + '</div>').join('');
   }
 
   function computeHold() {
